@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { UserProfile, WorkStatus } from "../../shared/types";
 import { mockUser } from "../../shared/models/mockData";
+import { listenForWorkStatusSync } from "../../shared/storeSync";
 
 export interface UserState {
   profile: UserProfile;
@@ -17,8 +18,32 @@ export const userSlice = createSlice({
     updateWorkStatus: (state, action: PayloadAction<WorkStatus>) => {
       state.profile.workStatus = action.payload;
     },
+    syncWorkStatus: (state, action: PayloadAction<WorkStatus>) => {
+      state.profile.workStatus = action.payload;
+    },
   },
 });
 
-export const { updateWorkStatus } = userSlice.actions;
+export const { updateWorkStatus, syncWorkStatus } = userSlice.actions;
 export default userSlice.reducer;
+
+export const createStoreSyncMiddleware =
+  () => (store: any) => (next: any) => (action: any) => {
+    const result = next(action);
+
+    if (action.type === "navUser/updateWorkStatus") {
+      import("../../shared/storeSync").then(({ dispatchWorkStatusSync }) => {
+        dispatchWorkStatusSync(action.payload, "navigation");
+      });
+    }
+
+    return result;
+  };
+
+export const setupStoreSync = (store: any) => {
+  return listenForWorkStatusSync((event) => {
+    if (event.payload.source !== "navigation") {
+      store.dispatch(syncWorkStatus(event.payload.workStatus));
+    }
+  });
+};
