@@ -87,7 +87,7 @@ export const UserAvatar = () => {
           </div>
         </div>
         <svg
-          className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`}
+          className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${dropdownOpen ? "" : "rotate-180"}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -102,7 +102,7 @@ export const UserAvatar = () => {
       </div>
 
       {dropdownOpen && (
-        <div className="absolute top-full mt-2 right-0 bg-white shadow-xl rounded-lg p-4 w-72 z-50 border border-gray-200">
+        <div className="absolute bottom-full mb-2 left-0 bg-white shadow-xl rounded-lg p-4 w-72 z-50 border border-gray-200">
           <div className="mb-3">
             <h4 className="text-sm font-semibold text-gray-900 mb-1">
               Update Work Status
