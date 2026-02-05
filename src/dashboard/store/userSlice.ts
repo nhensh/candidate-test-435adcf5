@@ -1,4 +1,10 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import {
+  createSlice,
+  PayloadAction,
+  Middleware,
+  UnknownAction,
+} from "@reduxjs/toolkit";
+import type { Dispatch } from "redux";
 import { UserProfile, WorkStatus } from "../../shared/types";
 import { mockUser } from "../../shared/models/mockData";
 import { listenForWorkStatusSync } from "../../shared/storeSync";
@@ -27,20 +33,26 @@ export const userSlice = createSlice({
 export const { updateWorkStatus, syncWorkStatus } = userSlice.actions;
 export default userSlice.reducer;
 
-export const createStoreSyncMiddleware =
-  () => (store: any) => (next: any) => (action: any) => {
+export const createStoreSyncMiddleware: Middleware =
+  () => (next) => (action) => {
     const result = next(action);
 
-    if (action.type === "dashboardUser/updateWorkStatus") {
+    const typedAction = action as UnknownAction;
+    if (typedAction.type === "dashboardUser/updateWorkStatus") {
       import("../../shared/storeSync").then(({ dispatchWorkStatusSync }) => {
-        dispatchWorkStatusSync(action.payload, "dashboard");
+        dispatchWorkStatusSync(
+          (typedAction as PayloadAction<WorkStatus>).payload,
+          "dashboard",
+        );
       });
     }
 
     return result;
   };
 
-export const setupStoreSync = (store: any) => {
+export const setupStoreSync = (store: {
+  dispatch: Dispatch<UnknownAction>;
+}) => {
   return listenForWorkStatusSync((event) => {
     if (event.payload.source !== "dashboard") {
       store.dispatch(syncWorkStatus(event.payload.workStatus));

@@ -2,14 +2,9 @@ import { useSelector, useDispatch } from "react-redux";
 import { DashboardRootState, DashboardDispatch } from "../store";
 import { updateWorkStatus } from "../store/userSlice";
 import { WorkStatus } from "../../shared/types";
-import { useState } from "react";
-
 export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
   const { profile } = useSelector((state: DashboardRootState) => state.user);
   const dispatch = useDispatch<DashboardDispatch>();
-  const [selectedStatus, setSelectedStatus] = useState<WorkStatus>(
-    profile.workStatus,
-  );
 
   const statusOptions: Array<{
     value: WorkStatus;
@@ -50,7 +45,6 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
   );
 
   const handleStatusChange = (status: WorkStatus) => {
-    setSelectedStatus(status);
     dispatch(updateWorkStatus(status));
   };
 
