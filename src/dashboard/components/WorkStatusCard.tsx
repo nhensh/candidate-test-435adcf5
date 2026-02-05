@@ -2,41 +2,131 @@ import { useSelector, useDispatch } from "react-redux";
 import { DashboardRootState, DashboardDispatch } from "../store";
 import { updateWorkStatus } from "../store/userSlice";
 import { WorkStatus } from "../../shared/types";
+import { useState } from "react";
 
 export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
   const { profile } = useSelector((state: DashboardRootState) => state.user);
   const dispatch = useDispatch<DashboardDispatch>();
+  const [selectedStatus, setSelectedStatus] = useState<WorkStatus>(
+    profile.workStatus,
+  );
 
-  const statusLabels: Record<WorkStatus, string> = {
-    looking: "Currently looking for work",
-    passive: "Passively looking for work",
-    not_looking: "Don't want to hear about work",
-  };
+  const statusOptions: Array<{
+    value: WorkStatus;
+    label: string;
+    description: string;
+    color: string;
+    bgColor: string;
+    icon: string;
+  }> = [
+    {
+      value: "looking",
+      label: "Actively Looking",
+      description: "I'm available and seeking new opportunities",
+      color: "text-green-700",
+      bgColor: "bg-green-50",
+      icon: "🔍",
+    },
+    {
+      value: "passive",
+      label: "Passively Open",
+      description: "Open to opportunities but not actively searching",
+      color: "text-blue-700",
+      bgColor: "bg-blue-50",
+      icon: "👀",
+    },
+    {
+      value: "not_looking",
+      label: "Not Available",
+      description: "Currently not looking for new work",
+      color: "text-gray-700",
+      bgColor: "bg-gray-50",
+      icon: "🚫",
+    },
+  ];
 
-  const handleStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    dispatch(updateWorkStatus(e.target.value as WorkStatus));
+  const currentStatus = statusOptions.find(
+    (option) => option.value === profile.workStatus,
+  );
+
+  const handleStatusChange = (status: WorkStatus) => {
+    setSelectedStatus(status);
+    dispatch(updateWorkStatus(status));
   };
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm p-6 h-full ${className}`}>
-      <h3 className="text-lg font-medium mb-4 pb-3 border-b border-gray-200">
-        Your Work Status
-      </h3>
-      <div className="py-2">
-        <p>Update your availability for new opportunities:</p>
-        <select
-          value={profile.workStatus}
-          onChange={handleStatusChange}
-          className="w-full p-3 border border-gray-200 rounded-md my-4 text-base"
+    <div
+      className={`bg-white rounded-xl shadow-sm border border-gray-200 p-6 h-full ${className}`}
+    >
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-lg font-semibold text-gray-900">
+          Work Availability
+        </h3>
+        <div
+          className={`px-3 py-1 rounded-full text-sm font-medium ${currentStatus?.bgColor} ${currentStatus?.color}`}
         >
-          <option value="looking">Currently looking for work</option>
-          <option value="passive">Passively looking for work</option>
-          <option value="not_looking">Don't want to hear about work</option>
-        </select>
-        <p className="mt-4 text-gray-500">
-          Your current status:{" "}
-          <strong>{statusLabels[profile.workStatus]}</strong>
+          {currentStatus?.icon} {currentStatus?.label}
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <p className="text-sm text-gray-600 mb-4">
+          Update your availability for new opportunities:
         </p>
+
+        <div className="space-y-2">
+          {statusOptions.map((option) => (
+            <button
+              key={option.value}
+              onClick={() => handleStatusChange(option.value)}
+              className={`w-full text-left p-4 rounded-lg border-2 transition-all duration-200 group ${
+                profile.workStatus === option.value
+                  ? "border-blue-500 bg-blue-50"
+                  : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                <span className="text-2xl">{option.icon}</span>
+                <div className="flex-1">
+                  <div className="font-medium text-gray-900 group-hover:text-blue-600">
+                    {option.label}
+                  </div>
+                  <div className="text-sm text-gray-600 mt-1">
+                    {option.description}
+                  </div>
+                </div>
+                {profile.workStatus === option.value && (
+                  <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center">
+                    <svg
+                      className="w-3 h-3 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+          <div className="flex items-center gap-2 text-sm text-gray-600">
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fillRule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                clipRule="evenodd"
+              />
+            </svg>
+            <span>Your status is updated instantly across all components</span>
+          </div>
+        </div>
       </div>
     </div>
   );
