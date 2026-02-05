@@ -9,7 +9,7 @@ export const navStore = configureStore({
     user: userReducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(createStoreSyncMiddleware()),
+    getDefaultMiddleware().concat(createStoreSyncMiddleware),
 });
 
 export type NavRootState = ReturnType<typeof navStore.getState>;

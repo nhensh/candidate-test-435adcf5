@@ -9,7 +9,7 @@ export const dashboardStore = configureStore({
     user: userReducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(createStoreSyncMiddleware()),
+    getDefaultMiddleware().concat(createStoreSyncMiddleware),
 });
 
 export type DashboardRootState = ReturnType<typeof dashboardStore.getState>;
