@@ -2,9 +2,11 @@ import { useSelector, useDispatch } from "react-redux";
 import { DashboardRootState, DashboardDispatch } from "../store";
 import { updateWorkStatus } from "../store/userSlice";
 import { WorkStatus } from "../../shared/types";
+import { useId } from "react";
 export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
   const { profile } = useSelector((state: DashboardRootState) => state.user);
   const dispatch = useDispatch<DashboardDispatch>();
+  const labelId = useId();
 
   const statusOptions: Array<{
     value: WorkStatus;
@@ -50,13 +52,15 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
 
   return (
     <div
+      data-testid="work-status-card"
       className={`bg-white rounded-xl shadow-sm border border-gray-200 p-6 h-full ${className}`}
     >
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 id={labelId} className="text-lg font-semibold text-gray-900">
           Work Availability
         </h3>
         <div
+          data-testid="status-badge"
           className={`px-3 py-1 rounded-full text-sm font-medium ${currentStatus?.bgColor} ${currentStatus?.color}`}
         >
           {currentStatus?.icon} {currentStatus?.label}
@@ -68,29 +72,42 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
           Update your availability for new opportunities:
         </p>
 
-        <div className="space-y-2">
+        <div role="radiogroup" aria-labelledby={labelId} className="space-y-2">
           {statusOptions.map((option) => (
             <button
               key={option.value}
+              role="radio"
+              aria-checked={profile.workStatus === option.value}
               onClick={() => handleStatusChange(option.value)}
-              className={`w-full text-left p-4 rounded-lg border-2 transition-all duration-200 group ${
+              className={`w-full text-left p-4 rounded-lg border-2 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
                 profile.workStatus === option.value
                   ? "border-blue-500 bg-blue-50"
                   : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
               }`}
             >
               <div className="flex items-start gap-3">
-                <span className="text-2xl">{option.icon}</span>
+                <span data-testid="status-icon" className="text-2xl">
+                  {option.icon}
+                </span>
                 <div className="flex-1">
-                  <div className="font-medium text-gray-900 group-hover:text-blue-600">
+                  <div
+                    data-testid="status-label"
+                    className="font-medium text-gray-900 group-hover:text-blue-600"
+                  >
                     {option.label}
                   </div>
-                  <div className="text-sm text-gray-600 mt-1">
+                  <div
+                    data-testid="status-description"
+                    className="text-sm text-gray-600 mt-1"
+                  >
                     {option.description}
                   </div>
                 </div>
                 {profile.workStatus === option.value && (
-                  <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center">
+                  <div
+                    data-testid="checkmark"
+                    className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center"
+                  >
                     <svg
                       className="w-3 h-3 text-white"
                       fill="currentColor"

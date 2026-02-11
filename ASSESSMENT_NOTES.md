@@ -121,6 +121,82 @@ The dropdown had `z-index: 10` which was too low - it was being clipped by the n
 
 ---
 
+## Acceptance Criteria
+
+### Task 1: Redux Store Synchronisation
+
+#### Functional Criteria
+
+- **AC1.1**: When a user changes their availability status in the dashboard component, the navigation component displays the updated status immediately (within 100ms)
+- **AC1.2**: When a user changes their availability status in the navigation dropdown, the dashboard component displays the updated status immediately (within 100ms)
+- **AC1.3**: The synchronisation must not cause infinite loops or duplicate updates
+- **AC1.4**: The synchronisation must work for all three status options: "Actively Looking", "Passively Open", "Not Available"
+
+#### Performance Criteria
+
+- **AC1.5**: No polling mechanisms - updates must be event-driven
+- **AC1.6**: The pattern must be reusable for other state slices without significant refactoring
+
+#### Accessibility Criteria
+
+- **AC1.7**: Status changes must be announced to screen readers via ARIA live regions
+
+---
+
+### Task 2: Dashboard Availability Component
+
+#### Functional Criteria
+
+- **AC2.1**: User can select any of the three availability statuses by clicking the corresponding option
+- **AC2.2**: The currently selected status is visually distinct from unselected options
+- **AC2.3**: The component displays the current status in a header badge
+- **AC2.4**: Each status option shows an icon, label, and description
+
+#### Accessibility Criteria
+
+- **AC2.5**: All status options are focusable via keyboard (Tab key)
+- **AC2.6**: Status options can be activated via Enter or Space key
+- **AC2.7**: Each option has appropriate ARIA attributes (role="radio" or similar)
+- **AC2.8**: The component has an accessible name/label for screen readers
+- **AC2.9**: Focus states are clearly visible (not just colour-based)
+- **AC2.10**: Colour contrast meets WCAG AA standards (4.5:1 for text)
+
+#### Visual/UX Criteria
+
+- **AC2.11**: Hover states provide visual feedback
+- **AC2.12**: Selected state includes a checkmark indicator
+- **AC2.13**: Transitions are smooth (200ms or less)
+
+---
+
+### Task 3: Navigation Dropdown Fix
+
+#### Functional Criteria
+
+- **AC3.1**: Clicking the user avatar opens the dropdown menu
+- **AC3.2**: The dropdown displays above the avatar (opens upward) without causing page scroll
+- **AC3.3**: Clicking outside the dropdown closes it
+- **AC3.4**: Selecting a status option closes the dropdown and updates the status
+- **AC3.5**: The dropdown is fully visible within the viewport
+
+#### Accessibility Criteria
+
+- **AC3.6**: The dropdown trigger is focusable via keyboard
+- **AC3.7**: The dropdown can be opened with Enter or Space key
+- **AC3.8**: The dropdown can be closed with Escape key
+- **AC3.9**: Focus is trapped within the dropdown when open
+- **AC3.10**: Arrow keys navigate between options when dropdown is open
+- **AC3.11**: The dropdown has appropriate ARIA attributes (aria-expanded, aria-haspopup)
+- **AC3.12**: Screen readers announce when the dropdown opens/closes
+
+#### Visual/UX Criteria
+
+- **AC3.13**: Chevron indicator shows dropdown state (rotates when open)
+- **AC3.14**: Current status is shown below the user's name
+- **AC3.15**: Selected option is visually highlighted in the dropdown
+
+---
+
 ## Progress Log
 
 ### Session 1
