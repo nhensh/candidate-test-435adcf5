@@ -29,10 +29,14 @@ test.describe("Task 1: Redux Store Synchronisation", () => {
     await navAvatar.click();
     await page
       .locator('[data-testid="avatar-dropdown"]')
-      .getByRole("menuitemradio", { name: /not available/i })
+      .getByRole("radio", { name: /not available/i })
       .click();
 
-    await expect(dashboardCard.getByText(/not available/i)).toBeVisible({
+    await expect(
+      dashboardCard
+        .locator('[data-testid="status-badge"]')
+        .getByText(/not available/i),
+    ).toBeVisible({
       timeout: 500,
     });
   });
@@ -90,7 +94,7 @@ test.describe("Task 2: Dashboard Availability Component", () => {
     const selectedButton = card.getByRole("radio", {
       name: /actively looking/i,
     });
-    await expect(selectedButton).toHaveClass(/border-blue-500/);
+    await expect(selectedButton).toHaveClass(/border-purple-400/);
   });
 
   test("AC2.3: Component displays current status in header badge", async ({
@@ -261,9 +265,7 @@ test.describe("Task 3: Navigation Dropdown", () => {
     const dropdown = page.locator('[data-testid="avatar-dropdown"]');
 
     await avatar.click();
-    await dropdown
-      .getByRole("menuitemradio", { name: /actively looking/i })
-      .click();
+    await dropdown.getByRole("radio", { name: /actively looking/i }).click();
 
     await expect(dropdown).not.toBeVisible();
     await expect(avatar.getByText(/actively looking/i)).toBeVisible();
@@ -334,10 +336,10 @@ test.describe("Task 3: Navigation Dropdown", () => {
     await expect(dropdown).toBeVisible();
 
     await page.keyboard.press("ArrowDown");
-    await expect(dropdown.getByRole("menuitemradio").first()).toBeFocused();
+    await expect(dropdown.getByRole("radio").first()).toBeFocused();
 
     await page.keyboard.press("ArrowDown");
-    await expect(dropdown.getByRole("menuitemradio").nth(1)).toBeFocused();
+    await expect(dropdown.getByRole("radio").nth(1)).toBeFocused();
   });
 
   test("AC3.11: Dropdown has appropriate ARIA attributes", async ({ page }) => {
@@ -380,6 +382,63 @@ test.describe("Task 3: Navigation Dropdown", () => {
     await trigger.click();
 
     const selectedOption = dropdown.locator('[aria-checked="true"]');
-    await expect(selectedOption).toHaveClass(/bg-blue-50/);
+    await expect(selectedOption).toHaveClass(
+      /bg-blue-50|bg-purple-50|bg-purple-100/,
+    );
+  });
+});
+
+test.describe("Task 4: Glassmorphism UI", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("AC4.1: Navigation has glassmorphism styling", async ({ page }) => {
+    const navigation = page.locator("#navigation-root");
+    await expect(navigation).toHaveClass(/backdrop-blur/);
+    await expect(navigation).toHaveClass(/bg-white\/20/);
+    await expect(navigation).toHaveClass(/rounded-2xl/);
+  });
+
+  test("AC4.2: Dashboard container has glassmorphism styling", async ({
+    page,
+  }) => {
+    const dashboard = page.locator("#dashboard-root");
+    await expect(dashboard).toHaveClass(/backdrop-blur/);
+    await expect(dashboard).toHaveClass(/bg-white\/20/);
+    await expect(dashboard).toHaveClass(/rounded-2xl/);
+  });
+
+  test("AC4.3: WorkStatusCard has glass effect", async ({ page }) => {
+    const card = page.locator('[data-testid="work-status-card"]');
+    await expect(card).toHaveClass(/backdrop-blur/);
+    await expect(card).toHaveClass(/bg-white\/80/);
+    await expect(card).toHaveClass(/rounded-2xl/);
+    await expect(card).toHaveClass(/shadow-2xl/);
+  });
+
+  test("AC4.4: Stats cards have glass effect", async ({ page }) => {
+    const statsCards = page.locator(".grid-cols-4 > div").first();
+    await expect(statsCards).toHaveClass(/backdrop-blur/);
+    await expect(statsCards).toHaveClass(/bg-white\/30/);
+    await expect(statsCards).toHaveClass(/rounded-2xl/);
+  });
+
+  test("AC4.5: Navigation links have icons", async ({ page }) => {
+    const dashboardLink = page.getByRole("link", { name: /dashboard/i });
+    await expect(dashboardLink).toContainText("📊");
+  });
+
+  test("AC4.10: Purple accent colour is used consistently", async ({
+    page,
+  }) => {
+    const card = page.locator('[data-testid="work-status-card"]');
+    await card.getByRole("radio", { name: /actively looking/i }).click();
+
+    const selectedButton = card.getByRole("radio", {
+      name: /actively looking/i,
+    });
+    await expect(selectedButton).toHaveClass(/border-purple-400/);
+    await expect(selectedButton).toHaveClass(/bg-purple-50/);
   });
 });
