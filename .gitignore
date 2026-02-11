@@ -25,3 +25,6 @@ dist-ssr
 
 # Test files
 playwright-report
+
+*storybook.log
+storybook-static
