@@ -9,8 +9,10 @@ export const Dashboard = () => {
     <Provider store={dashboardStore}>
       <div className="p-8">
         <header className="mb-8">
-          <h1 className="text-2xl mb-2">Welcome to your Dashboard</h1>
-          <p className="text-base text-gray-700">
+          <h1 className="text-3xl font-bold text-white drop-shadow-md mb-2">
+            Welcome to your Dashboard
+          </h1>
+          <p className="text-base text-white/80">
             Track your freelance business at a glance
           </p>
         </header>

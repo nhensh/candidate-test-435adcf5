@@ -1,21 +1,29 @@
 export const StatsSummary = () => {
   return (
-    <div className="grid grid-cols-4 gap-4 mb-8">
-      <div className="bg-white rounded-lg p-6 shadow-sm">
-        <h3 className="text-sm text-gray-500 mb-3">Open Contracts</h3>
-        <div className="text-2xl font-semibold">3</div>
+    <div
+      className="grid grid-cols-4 gap-4 mb-8"
+      role="region"
+      aria-label="Statistics summary"
+    >
+      <div className="backdrop-blur-md bg-white/30 rounded-2xl p-6 shadow-lg border border-white/40 hover:bg-white/40 transition-all duration-200">
+        <p className="text-sm text-gray-700 mb-3 font-medium">Open Contracts</p>
+        <p className="text-3xl font-bold text-gray-900">3</p>
       </div>
-      <div className="bg-white rounded-lg p-6 shadow-sm">
-        <h3 className="text-sm text-gray-500 mb-3">Pending Invoices</h3>
-        <div className="text-2xl font-semibold">2</div>
+      <div className="backdrop-blur-md bg-white/30 rounded-2xl p-6 shadow-lg border border-white/40 hover:bg-white/40 transition-all duration-200">
+        <p className="text-sm text-gray-700 mb-3 font-medium">
+          Pending Invoices
+        </p>
+        <p className="text-3xl font-bold text-gray-900">2</p>
       </div>
-      <div className="bg-white rounded-lg p-6 shadow-sm">
-        <h3 className="text-sm text-gray-500 mb-3">Job Matches</h3>
-        <div className="text-2xl font-semibold">12</div>
+      <div className="backdrop-blur-md bg-white/30 rounded-2xl p-6 shadow-lg border border-white/40 hover:bg-white/40 transition-all duration-200">
+        <p className="text-sm text-gray-700 mb-3 font-medium">Job Matches</p>
+        <p className="text-3xl font-bold text-gray-900">12</p>
       </div>
-      <div className="bg-white rounded-lg p-6 shadow-sm">
-        <h3 className="text-sm text-gray-500 mb-3">Available Balance</h3>
-        <div className="text-2xl font-semibold">$4,250</div>
+      <div className="backdrop-blur-md bg-white/30 rounded-2xl p-6 shadow-lg border border-white/40 hover:bg-white/40 transition-all duration-200">
+        <p className="text-sm text-gray-700 mb-3 font-medium">
+          Available Balance
+        </p>
+        <p className="text-3xl font-bold text-emerald-600">$4,250</p>
       </div>
     </div>
   );

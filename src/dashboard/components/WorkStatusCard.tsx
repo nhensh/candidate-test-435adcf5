@@ -53,22 +53,22 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
   return (
     <div
       data-testid="work-status-card"
-      className={`bg-white rounded-xl shadow-sm border border-gray-200 p-6 h-full ${className}`}
+      className={`backdrop-blur-xl bg-white/80 rounded-2xl shadow-2xl border border-white/50 p-6 h-full ${className}`}
     >
       <div className="flex items-center justify-between mb-6">
-        <h3 id={labelId} className="text-lg font-semibold text-gray-900">
+        <p id={labelId} className="text-lg font-bold text-gray-800">
           Work Availability
-        </h3>
+        </p>
         <div
           data-testid="status-badge"
-          className={`px-3 py-1 rounded-full text-sm font-medium ${currentStatus?.bgColor} ${currentStatus?.color}`}
+          className={`px-3 py-1.5 rounded-full text-sm font-semibold backdrop-blur-sm ${currentStatus?.bgColor} ${currentStatus?.color} shadow-sm`}
         >
           {currentStatus?.icon} {currentStatus?.label}
         </div>
       </div>
 
       <div className="space-y-3">
-        <p className="text-sm text-gray-600 mb-4">
+        <p className="text-sm text-gray-700 mb-4">
           Update your availability for new opportunities:
         </p>
 
@@ -79,10 +79,10 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
               role="radio"
               aria-checked={profile.workStatus === option.value}
               onClick={() => handleStatusChange(option.value)}
-              className={`w-full text-left p-4 rounded-lg border-2 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+              className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 ${
                 profile.workStatus === option.value
-                  ? "border-blue-500 bg-blue-50"
-                  : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  ? "border-purple-400 bg-purple-50/80 shadow-md"
+                  : "border-gray-200/80 hover:border-purple-300 hover:bg-purple-50/50 hover:shadow-sm"
               }`}
             >
               <div className="flex items-start gap-3">
@@ -92,13 +92,13 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
                 <div className="flex-1">
                   <div
                     data-testid="status-label"
-                    className="font-medium text-gray-900 group-hover:text-blue-600"
+                    className="font-semibold text-gray-800 group-hover:text-purple-700"
                   >
                     {option.label}
                   </div>
                   <div
                     data-testid="status-description"
-                    className="text-sm text-gray-600 mt-1"
+                    className="text-sm text-gray-600 mt-1 leading-relaxed"
                   >
                     {option.description}
                   </div>
@@ -106,7 +106,7 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
                 {profile.workStatus === option.value && (
                   <div
                     data-testid="checkmark"
-                    className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center"
+                    className="w-5 h-5 rounded-full bg-purple-500 flex items-center justify-center shadow-sm"
                   >
                     <svg
                       className="w-3 h-3 text-white"
@@ -126,8 +126,8 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
           ))}
         </div>
 
-        <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
+        <div className="mt-6 p-4 bg-purple-50/60 rounded-xl border border-purple-100">
+          <div className="flex items-center gap-2 text-sm text-purple-700">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"

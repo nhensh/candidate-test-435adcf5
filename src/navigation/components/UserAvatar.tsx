@@ -136,14 +136,14 @@ export const UserAvatar = () => {
         type="button"
         aria-haspopup="true"
         aria-expanded={dropdownOpen}
-        className="flex items-center gap-3 cursor-pointer hover:bg-gray-50 rounded-lg p-2 -m-2 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        className="flex items-center gap-3 w-full cursor-pointer bg-white/60 hover:bg-white/80 rounded-xl p-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2"
         onClick={() => setDropdownOpen(!dropdownOpen)}
         onKeyDown={handleKeyDown}
       >
         <img
           src={profile.avatar}
           alt={profile.name}
-          className="w-10 h-10 rounded-full ring-2 ring-gray-200"
+          className="w-10 h-10 rounded-full ring-2 ring-white/50 shadow-lg"
         />
         <div className="flex flex-col">
           <span className="font-medium text-sm text-gray-900">
@@ -151,14 +151,14 @@ export const UserAvatar = () => {
           </span>
           <div data-testid="current-status" className="flex items-center gap-1">
             <span className="text-xs">{currentStatus?.icon}</span>
-            <span className={`text-xs ${currentStatus?.color}`}>
+            <span className="text-xs text-gray-700">
               {currentStatus?.label}
             </span>
           </div>
         </div>
         <svg
           data-testid="chevron"
-          className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${dropdownOpen ? "" : "rotate-180"}`}
+          className={`w-4 h-4 text-gray-600 transition-transform duration-200 ${dropdownOpen ? "" : "rotate-180"}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -175,51 +175,52 @@ export const UserAvatar = () => {
       {dropdownOpen && (
         <div
           data-testid="avatar-dropdown"
-          role="menu"
-          aria-label="Work status options"
-          className="absolute bottom-full mb-2 left-0 bg-white shadow-xl rounded-lg p-4 w-72 z-50 border border-gray-200"
+          role="dialog"
+          aria-label="Update work status"
+          aria-modal="true"
+          className="absolute bottom-full mb-2 left-0 right-0 backdrop-blur-xl bg-white/90 shadow-lg rounded-xl p-3 z-50 border border-white/50"
           onKeyDown={handleKeyDown}
         >
-          <div className="mb-3">
-            <h4 className="text-sm font-semibold text-gray-900 mb-1">
-              Update Work Status
-            </h4>
-            <p className="text-xs text-gray-500">
-              Change your availability for new opportunities
-            </p>
-          </div>
+          <p
+            id="dropdown-title"
+            className="text-xs font-semibold text-gray-700 mb-2 px-1"
+          >
+            Update Status
+          </p>
 
-          <div className="space-y-1" role="group">
+          <div
+            className="space-y-1"
+            role="radiogroup"
+            aria-labelledby="dropdown-title"
+          >
             {statusOptions.map((option, index) => (
               <button
                 key={option.value}
                 ref={(element) => {
                   optionRefs.current[index] = element;
                 }}
-                role="menuitemradio"
+                role="radio"
                 aria-checked={profile.workStatus === option.value}
                 tabIndex={focusedIndex === index ? 0 : -1}
                 onClick={() => handleStatusChange(option.value)}
-                className={`w-full text-left p-3 rounded-lg transition-all duration-200 flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset ${
+                className={`w-full text-left px-2 py-2 rounded-lg transition-all duration-200 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-inset ${
                   profile.workStatus === option.value
-                    ? "bg-blue-50 border-2 border-blue-200"
-                    : "hover:bg-gray-50 border-2 border-transparent"
+                    ? "bg-purple-100 border border-purple-300"
+                    : "hover:bg-gray-100 border border-transparent"
                 }`}
               >
-                <span className="text-xl">{option.icon}</span>
-                <div className="flex-1">
-                  <div
-                    className={`text-sm font-medium ${
-                      profile.workStatus === option.value
-                        ? "text-blue-700"
-                        : "text-gray-900"
-                    }`}
-                  >
-                    {option.label}
-                  </div>
-                </div>
+                <span className="text-base">{option.icon}</span>
+                <span
+                  className={`text-sm font-medium flex-1 ${
+                    profile.workStatus === option.value
+                      ? "text-purple-700"
+                      : "text-gray-900"
+                  }`}
+                >
+                  {option.label}
+                </span>
                 {profile.workStatus === option.value && (
-                  <div className="w-4 h-4 rounded-full bg-blue-500 flex items-center justify-center">
+                  <div className="w-4 h-4 rounded-full bg-purple-500 flex items-center justify-center">
                     <svg
                       className="w-2.5 h-2.5 text-white"
                       fill="currentColor"
